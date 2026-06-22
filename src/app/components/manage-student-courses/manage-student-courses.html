@@ -1,0 +1,122 @@
+<div class="card custom-card">
+
+  <div class="card-body">
+
+    <h2 class="mb-4">
+      Manage Student Courses
+    </h2>
+
+    <div class="mb-4">
+
+      <label class="form-label">
+        Student
+      </label>
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedStudentId"
+        (change)="loadStudentCourses()">
+
+        <option [ngValue]="0">
+          Select Student
+        </option>
+
+        <option
+          *ngFor="let student of students"
+          [ngValue]="student.id">
+
+          {{student.name}}
+
+        </option>
+
+      </select>
+
+    </div>
+
+    <div class="mt-4">
+
+      <h5>
+        Courses
+      </h5>
+
+      <div
+        *ngFor="let course of courses"
+        class="form-check mb-2">
+
+        <input
+          type="checkbox"
+          class="form-check-input"
+          [checked]="isChecked(course.id)"
+          (change)="toggleCourse(course.id)">
+
+        <label class="form-check-label">
+
+          {{course.name}}
+
+        </label>
+
+      </div>
+
+    </div>
+
+    <button
+      class="btn btn-primary mt-4"
+      (click)="saveCourses()">
+
+      Save Courses
+
+    </button>
+
+    <hr class="my-5">
+
+<h4>
+  Students Registered Courses
+</h4>
+
+<div class="table-responsive mt-3">
+
+  <table class="table table-hover">
+
+    <thead>
+
+      <tr>
+
+        <th>Student</th>
+
+        <th>Department</th>
+
+        <th>Courses</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let row of studentCoursesTable">
+
+        <td>
+          {{row.studentName}}
+        </td>
+
+        <td>
+          {{row.departmentName}}
+        </td>
+
+        <td>
+
+          {{row.courses.join(', ')}}
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+  </div>
+
+</div>

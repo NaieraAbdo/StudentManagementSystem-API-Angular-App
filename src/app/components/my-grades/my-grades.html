@@ -1,0 +1,43 @@
+<div class="card custom-card">
+
+  <div class="card-body">
+
+    <h2 class="mb-4">
+      My Grades
+    </h2>
+
+    <table class="table table-hover">
+
+      <thead>
+
+        <tr>
+
+          <th>Course</th>
+
+          <th>Grade</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of grades">
+
+          <td>
+            {{item.courseName}}
+          </td>
+
+          <td>
+            {{item.grade}}
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

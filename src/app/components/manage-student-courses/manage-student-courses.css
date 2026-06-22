@@ -1,0 +1,6 @@
+.custom-card {
+  border: none;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 12px 35px rgba(15,23,42,.08);
+}
